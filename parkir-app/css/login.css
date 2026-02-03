@@ -1,0 +1,572 @@
+/* File: css/login.css */
+/* Apple-inspired Login Design */
+
+:root {
+    --apple-blue: #007AFF;
+    --apple-blue-dark: #0056CC;
+    --apple-gray-1: #F5F5F7;
+    --apple-gray-2: #E5E5EA;
+    --apple-gray-3: #D1D1D6;
+    --apple-gray-4: #C7C7CC;
+    --apple-gray-5: #8E8E93;
+    --apple-gray-6: #636366;
+    --apple-gray-7: #48484A;
+    --apple-gray-8: #3A3A3C;
+    --apple-gray-9: #2C2C2E;
+    --apple-gray-10: #1C1C1E;
+    --apple-green: #34C759;
+    --apple-red: #FF3B30;
+    --apple-orange: #FF9500;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #F5F5F7 0%, #FFFFFF 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--apple-gray-10);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Background Animation */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(0, 122, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(52, 199, 89, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(255, 59, 48, 0.05) 0%, transparent 50%);
+    z-index: -1;
+    animation: gradientShift 20s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    33% {
+        transform: scale(1.05) rotate(120deg);
+    }
+    66% {
+        transform: scale(1.03) rotate(240deg);
+    }
+}
+
+/* Login Container */
+.login-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.08),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+        0 0 0 1px rgba(0, 0, 0, 0.03);
+    width: 100%;
+    max-width: 420px;
+    padding: 48px 40px;
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.login-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--apple-blue), var(--apple-green));
+    opacity: 0.8;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Logo Section */
+.logo-section {
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.logo-icon {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, var(--apple-blue), #5856D6);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 
+        0 8px 24px rgba(0, 122, 255, 0.2),
+        0 0 0 1px rgba(0, 122, 255, 0.1) inset;
+}
+
+.logo-icon svg {
+    width: 36px;
+    height: 36px;
+    color: white;
+}
+
+.logo-section h1 {
+    font-size: 32px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--apple-gray-10), var(--apple-gray-8));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.logo-section p {
+    color: var(--apple-gray-6);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* Messages */
+.message {
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    animation: fadeIn 0.3s ease;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.error {
+    background: linear-gradient(135deg, rgba(255, 59, 48, 0.1), rgba(255, 59, 48, 0.05));
+    border: 1px solid rgba(255, 59, 48, 0.2);
+    color: var(--apple-red);
+}
+
+.message.success {
+    background: linear-gradient(135deg, rgba(52, 199, 89, 0.1), rgba(52, 199, 89, 0.05));
+    border: 1px solid rgba(52, 199, 89, 0.2);
+    color: var(--apple-green);
+}
+
+.message-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+}
+
+/* Form Styles */
+.login-form {
+    margin-bottom: 32px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--apple-gray-8);
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.form-input {
+    width: 100%;
+    padding: 18px 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid var(--apple-gray-2);
+    border-radius: 16px;
+    font-family: inherit;
+    font-size: 17px;
+    color: var(--apple-gray-10);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    outline: none;
+}
+
+.form-input:focus {
+    background: white;
+    border-color: var(--apple-blue);
+    box-shadow: 
+        0 0 0 4px rgba(0, 122, 255, 0.1),
+        0 8px 24px rgba(0, 122, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+.form-input::placeholder {
+    color: var(--apple-gray-4);
+}
+
+/* Input with icon */
+.input-with-icon {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: var(--apple-gray-4);
+    pointer-events: none;
+    transition: color 0.3s ease;
+}
+
+.input-with-icon .form-input {
+    padding-left: 56px;
+}
+
+.input-with-icon .form-input:focus + .input-icon {
+    color: var(--apple-blue);
+}
+
+/* Submit Button */
+.submit-btn {
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--apple-blue), var(--apple-blue-dark));
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(135deg, var(--apple-blue-dark), #0047AB);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 12px 32px rgba(0, 122, 255, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+    box-shadow: 
+        0 6px 16px rgba(0, 122, 255, 0.2),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+}
+
+.submit-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%, -50%);
+    transform-origin: 50% 50%;
+}
+
+.submit-btn:focus:not(:active)::after {
+    animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(40, 40);
+        opacity: 0;
+    }
+}
+
+.btn-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Demo Info */
+.demo-info {
+    background: linear-gradient(135deg, rgba(245, 245, 247, 0.8), rgba(255, 255, 255, 0.8));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 24px;
+    margin-top: 32px;
+    border: 1px solid rgba(229, 229, 234, 0.5);
+}
+
+.demo-info h4 {
+    color: var(--apple-gray-9);
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--apple-blue);
+}
+
+.accounts-list {
+    list-style: none;
+}
+
+.account-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(229, 229, 234, 0.5);
+}
+
+.account-item:last-child {
+    border-bottom: none;
+}
+
+.account-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.account-badge {
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+}
+
+.badge-admin {
+    background: linear-gradient(135deg, var(--apple-blue), #5856D6);
+}
+
+.badge-petugas {
+    background: linear-gradient(135deg, var(--apple-green), #28CD41);
+}
+
+.badge-owner {
+    background: linear-gradient(135deg, var(--apple-orange), #FF5E3A);
+}
+
+.account-username {
+    font-weight: 500;
+    color: var(--apple-gray-8);
+}
+
+.account-password {
+    font-family: 'SF Mono', monospace;
+    font-size: 14px;
+    color: var(--apple-gray-6);
+    background: rgba(229, 229, 234, 0.3);
+    padding: 4px 8px;
+    border-radius: 8px;
+}
+
+.help-text {
+    font-size: 13px;
+    color: var(--apple-gray-5);
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(229, 229, 234, 0.5);
+}
+
+.help-code {
+    font-family: 'SF Mono', monospace;
+    background: rgba(229, 229, 234, 0.3);
+    padding: 4px 8px;
+    border-radius: 8px;
+    margin: 0 4px;
+}
+
+/* Loading State */
+.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 32px 24px;
+        margin: 16px;
+    }
+    
+    .logo-icon {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .logo-icon svg {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .logo-section h1 {
+        font-size: 28px;
+    }
+    
+    .form-input {
+        padding: 16px;
+        font-size: 16px;
+    }
+    
+    .submit-btn {
+        padding: 18px;
+        font-size: 16px;
+    }
+    
+    .demo-info {
+        padding: 20px;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #000000 0%, #1C1C1E 100%);
+        color: #FFFFFF;
+    }
+    
+    body::before {
+        background: 
+            radial-gradient(circle at 20% 80%, rgba(0, 122, 255, 0.15) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(52, 199, 89, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 40% 40%, rgba(255, 59, 48, 0.08) 0%, transparent 50%);
+    }
+    
+    .login-container {
+        background: rgba(28, 28, 30, 0.9);
+        box-shadow: 
+            0 10px 40px rgba(0, 0, 0, 0.4),
+            0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+            0 0 0 1px rgba(0, 0, 0, 0.2);
+    }
+    
+    .logo-section h1 {
+        background: linear-gradient(135deg, #FFFFFF, #E5E5EA);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    .logo-section p {
+        color: var(--apple-gray-4);
+    }
+    
+    .form-input {
+        background: rgba(44, 44, 46, 0.8);
+        border-color: var(--apple-gray-8);
+        color: white;
+    }
+    
+    .form-input:focus {
+        background: rgba(44, 44, 46, 1);
+        border-color: var(--apple-blue);
+        box-shadow: 
+            0 0 0 4px rgba(0, 122, 255, 0.2),
+            0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    
+    .form-input::placeholder {
+        color: var(--apple-gray-6);
+    }
+    
+    .demo-info {
+        background: linear-gradient(135deg, rgba(44, 44, 46, 0.8), rgba(28, 28, 30, 0.8));
+        border-color: rgba(58, 58, 60, 0.5);
+    }
+    
+    .demo-info h4 {
+        color: var(--apple-gray-2);
+    }
+    
+    .account-username {
+        color: var(--apple-gray-3);
+    }
+    
+    .account-password {
+        background: rgba(58, 58, 60, 0.5);
+        color: var(--apple-gray-4);
+    }
+    
+    .help-text {
+        color: var(--apple-gray-5);
+        border-top-color: rgba(58, 58, 60, 0.5);
+    }
+    
+    .help-code {
+        background: rgba(58, 58, 60, 0.5);
+    }
+}
